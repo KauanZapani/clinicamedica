@@ -1,0 +1,47 @@
+{
+  "name": "clinica-cirurgia-plastica",
+  "version": "1.0.0",
+  "description": "Sistema de gestão para clínica de cirurgia plástica — agendamentos, clientes e serviços",
+  "author": "Kauan Zapani",
+  "private": true,
+  "stack": {
+    "frontend": "React 19 + Vite 7 + TypeScript 5",
+    "backend": "Express 5 + Node.js 24",
+    "banco_de_dados": "PostgreSQL + Drizzle ORM",
+    "estilizacao": "Tailwind CSS + shadcn/ui",
+    "roteamento": "Wouter",
+    "queries": "TanStack React Query"
+  },
+  "paginas": [
+    { "rota": "/",             "nome": "Início",                  "descricao": "Dashboard com estatísticas gerais" },
+    { "rota": "/clientes",     "nome": "Clientes",                "descricao": "Gerenciamento de pacientes" },
+    { "rota": "/servicos",     "nome": "Serviços",                "descricao": "Catálogo de procedimentos" },
+    { "rota": "/agendamento",  "nome": "Agendamento",             "descricao": "Gestão de consultas e cirurgias" },
+    { "rota": "/consulta",     "nome": "Consulta de Agendamento", "descricao": "Busca pública por nome ou CPF" }
+  ],
+  "perfis_de_acesso": {
+    "recepcao": {
+      "descricao": "Pode editar clientes e gerenciar agendamentos",
+      "pode_excluir_clientes": false,
+      "pode_gerenciar_servicos": false
+    },
+    "administrador": {
+      "descricao": "Acesso completo ao sistema",
+      "pode_excluir_clientes": true,
+      "pode_gerenciar_servicos": true
+    }
+  },
+  "scripts": {
+    "dev":   "pnpm --filter @workspace/clinica run dev",
+    "build": "pnpm run build",
+    "db:push": "pnpm --filter @workspace/db run push"
+  },
+  "dependencies": {
+    "react": "^19.0.0",
+    "express": "^5.0.0",
+    "drizzle-orm": "latest",
+    "tailwindcss": "^4.0.0",
+    "wouter": "^3.3.5",
+    "@tanstack/react-query": "^5.0.0"
+  }
+}

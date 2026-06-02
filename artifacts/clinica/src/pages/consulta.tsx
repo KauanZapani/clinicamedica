@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Search } from "lucide-react";
 import { formatDate, formatCurrency } from "@/lib/format";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
+import { StatusBadge } from "@/components/status-badge";
 
 export default function Consulta() {
   const [query, setQuery] = useState("");
@@ -76,17 +76,7 @@ export default function Consulta() {
                       {formatDate(apt.scheduledAt)}
                     </p>
                   </div>
-                  <Badge
-                    variant="outline"
-                    className={
-                      apt.status === "confirmado" ? "bg-green-100 text-green-800 border-green-200" :
-                      apt.status === "pendente" ? "bg-yellow-100 text-yellow-800 border-yellow-200" :
-                      apt.status === "cancelado" ? "bg-red-100 text-red-800 border-red-200" :
-                      "bg-blue-100 text-blue-800 border-blue-200"
-                    }
-                  >
-                    {apt.status.toUpperCase()}
-                  </Badge>
+                  <StatusBadge status={apt.status} />
                 </div>
               </CardHeader>
               <CardContent className="p-6">

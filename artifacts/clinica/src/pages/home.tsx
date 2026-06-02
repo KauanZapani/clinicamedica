@@ -2,7 +2,7 @@ import { useGetDashboardSummary } from "@workspace/api-client-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Users, Calendar, CalendarCheck, DollarSign } from "lucide-react";
 import { formatCurrency, formatDate } from "@/lib/format";
-import { Badge } from "@/components/ui/badge";
+import { StatusBadge } from "@/components/status-badge";
 
 export default function Home() {
   const { data: summary, isLoading, error } = useGetDashboardSummary();
@@ -83,17 +83,7 @@ export default function Home() {
                   <td className="p-4 align-middle">{appointment.serviceName}</td>
                   <td className="p-4 align-middle">{formatDate(appointment.scheduledAt)}</td>
                   <td className="p-4 align-middle">
-                    <Badge
-                      variant="outline"
-                      className={
-                        appointment.status === "confirmado" ? "bg-green-100 text-green-800 border-green-200" :
-                        appointment.status === "pendente" ? "bg-yellow-100 text-yellow-800 border-yellow-200" :
-                        appointment.status === "cancelado" ? "bg-red-100 text-red-800 border-red-200" :
-                        "bg-blue-100 text-blue-800 border-blue-200"
-                      }
-                    >
-                      {appointment.status}
-                    </Badge>
+                    <StatusBadge status={appointment.status} />
                   </td>
                 </tr>
               ))}

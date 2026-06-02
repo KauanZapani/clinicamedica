@@ -15,7 +15,7 @@ import {
 import { useToast } from "@/hooks/use-toast";
 import { Label } from "@/components/ui/label";
 import { formatDate } from "@/lib/format";
-import { Badge } from "@/components/ui/badge";
+import { StatusBadge } from "@/components/status-badge";
 
 export default function Agendamento() {
   const queryClient = useQueryClient();
@@ -242,17 +242,7 @@ export default function Agendamento() {
                   <td className="p-4">{apt.serviceName}</td>
                   <td className="p-4">{formatDate(apt.scheduledAt)}</td>
                   <td className="p-4">
-                    <Badge
-                      variant="outline"
-                      className={
-                        apt.status === "confirmado" ? "bg-green-100 text-green-800 border-green-200" :
-                        apt.status === "pendente" ? "bg-yellow-100 text-yellow-800 border-yellow-200" :
-                        apt.status === "cancelado" ? "bg-red-100 text-red-800 border-red-200" :
-                        "bg-blue-100 text-blue-800 border-blue-200"
-                      }
-                    >
-                      {apt.status}
-                    </Badge>
+                    <StatusBadge status={apt.status} />
                   </td>
                   <td className="p-4 flex gap-2">
                     <Button variant="outline" size="icon" onClick={() => openEdit(apt)}>
